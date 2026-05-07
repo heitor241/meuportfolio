@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heitor Jorge Ferreira — Portfólio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base & Typography */
+        * { font-family: 'Inter', sans-serif; cursor: none; /* Custom cursor logic */ }
+        body { 
+            background: #050505; 
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Custom Cursor */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: white;
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        body:hover .cursor-outline.hovered {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: transparent;
+            backdrop-filter: blur(2px);
+        }
+
+        /* Keyframes & Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        .float-anim { animation: float 6s ease-in-out infinite; }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .text-shimmer {
+            background: linear-gradient(90deg, #fff 0%, #a5b4fc 50%, #fff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Stagger children helper */
+        .reveal-section.active > * {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0; /* Start hidden for children animation */
+        }
+        /* Delays for children grids */
+        .reveal-section.active > *:nth-child(1) { animation-delay: 0.1s; }
+        .reveal-section.active > *:nth-child(2) { animation-delay: 0.2s; }
+        .reveal-section.active > *:nth-child(3) { animation-delay: 0.3s; }
+        .reveal-section.active > *:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Interactive Elements */
+        .card-hover {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            border-color: rgba(99, 102, 241, 0.4); /* Indigo tint */
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.1);
+        }
+
+        .sport-card-img {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+            filter: saturate(0.8);
+        }
+        .sport-card:hover .sport-card-img {
+            transform: scale(1.1);
+            filter: saturate(1.2);
+        }
+
+        /* Placeholder text style */
+        .placeholder {
+            color: #525252;
+            font-style: italic;
+        }
+
+        /* Nav Link Underline */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Stat Gradient */
+        .stat-gradient {
+            background: linear-gradient(to bottom, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Custom Cursor Elements -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Background Effects -->
+    <div class="fixed inset-0 pointer-events-none z-[-1]">
+        <!-- Gradient Orbs -->
+        <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] animate-pulse"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[120px] animate-pulse" style="animation-duration: 7s;"></div>
+        
+        <!-- Grid Overlay -->
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImgridIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGQ9Ik0gNDAgMCBMIDAgMCAwIDQwIiBmaWxsPSJub25lIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4wMykiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-50"></div>
+        
+        <!-- Canvas for Particles -->
+        <canvas id="particleCanvas" class="absolute inset-0 w-full h-full opacity-40"></canvas>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-xl border-b border-white/5"></div>
+        <div class="max-w-6xl mx-auto px-6 py-4 relative flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2.5 group interactive-cursor">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-sm font-bold shadow-lg shadow-indigo-500/20 group-hover:scale-110 transition-transform duration-300">H</div>
+                <span class="text-sm font-semibold tracking-tight hidden sm:block text-white">Heitor</span>
+            </a>
+            
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#sobre" class="nav-link text-xs text-neutral-400 hover:text-white transition-colors interactive-cursor">Sobre</a>
+                    <a href="#esportes" class="nav-link text-xs text-neutral-400 hover:text-white transition-colors interactive-cursor">Esportes</a>
+                    <a href="#habilidades" class="nav-link text-xs text-neutral-400 hover:text-white transition-colors interactive-cursor">Habilidades</a>
+                </div>
+                <a href="mailto:heitor.jorge@aluno.educa.go.gov.br" class="interactive-cursor flex items-center gap-2 px-5 py-2 bg-white text-black rounded-full text-xs font-semibold hover:bg-indigo-50 hover:scale-105 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_25px_rgba(99,102,241,0.4)]">
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Fale Comigo</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center px-6 pt-20 overflow-hidden">
+        <!-- Background Decorations -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-white/5 rounded-full pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-white/[0.02] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <!-- Photo -->
+            <div class="fade-in delay-100 mb-8 flex justify-center">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full blur-lg opacity-40 animate-pulse"></div>
+                    <div class="w-28 h-28 md:w-36 md:h-36 rounded-full bg-[#111] border border-white/10 p-1 float-anim relative z-10">
+                        <img src="https://picsum.photos/seed/heitor/200/200" alt="Foto de Perfil" class="w-full h-full rounded-full object-cover filter grayscale hover:grayscale-0 transition-all duration-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Badge -->
+            <div class="fade-in delay-200 mb-6 flex justify-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md shadow-sm interactive-cursor">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse shadow-[0_0_10px_#22c55e]"></span>
+                    <span class="text-xs text-neutral-400 font-medium tracking-wide">Disponível para parcerias</span>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <h1 class="fade-in delay-300 text-5xl md:text-8xl font-bold tracking-tighter leading-[0.9] mb-2">
+                <span class="text-shimmer">Heitor Jorge</span>
+            </h1>
+            <h2 class="fade-in delay-400 text-2xl md:text-4xl font-medium text-neutral-400 tracking-tight">
+                Ferreira
+            </h2>
+
+            <!-- Subtitle -->
+            <p class="fade-in delay-500 mt-8 text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+                Atleta de <span class="text-yellow-400 font-bold drop-shadow-sm">Vôlei</span> e <span class="text-green-400 font-bold drop-shadow-sm">Futsal</span>. Transformando disciplina em resultados e trabalho em equipe em vitórias.
+            </p>
+
+            <!-- CTA -->
+            <div class="fade-in delay-600 mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#esportes" class="interactive-cursor group flex items-center gap-2 px-8 py-4 bg-white text-black rounded-full text-sm font-bold hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+                    Ver Modalidades
+                    <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="relative py-8 border-y border-white/5 bg-black/20 backdrop-blur-sm">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="reveal-section grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-2">
+                    <p class="text-4xl md:text-5xl font-bold stat-gradient tracking-tighter">2</p>
+                    <p class="text-xs text-neutral-500 mt-2 uppercase tracking-widest font-semibold">Esportes</p>
+                </div>
+                <div class="p-2">
+                    <p class="text-4xl md:text-5xl font-bold stat-gradient tracking-tighter">+5</p>
+                    <p class="text-xs text-neutral-500 mt-2 uppercase tracking-widest font-semibold">Anos de Quadra</p>
+                </div>
+                <div class="p-2">
+                    <p class="text-4xl md:text-5xl font-bold stat-gradient tracking-tighter">100%</p>
+                    <p class="text-xs text-neutral-500 mt-2 uppercase tracking-widest font-semibold">Foco</p>
+                </div>
+                <div class="p-2">
+                    <p class="text-4xl md:text-5xl font-bold stat-gradient tracking-tighter" id="idade-display">--</p>
+                    <p class="text-xs text-neutral-500 mt-2 uppercase tracking-widest font-semibold">Anos de Idade</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mim -->
+    <section id="sobre" class="relative py-32 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="reveal-section">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="h-px w-12 bg-indigo-500"></div>
+                    <span class="text-xs font-bold text-indigo-400 uppercase tracking-[0.2em]">Perfil</span>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+                    <div class="lg:col-span-3 space-y-6 text-lg text-neutral-400 leading-relaxed">
+                        <p>Olá! Sou Heitor, um atleta nascido em <span class="text-white">Trindade - GO</span>. Minha vida é dividida entre estudos e esportes, mas é na quadra que me sinto realmente completo.</p>
+                        <p>Praticar <strong class="text-white">vôlei e futsal</strong> não é apenas sobre habilidade física; é sobre desenvolver a mente. Aprendi que uma vitória começa no planejamento e depende da confiança em quem está ao seu lado.</p>
+                        <p class="text-sm text-neutral-500 font-medium">"O esporte é a única linguagem que todo mundo entende, mas poucos dominam."</p>
+                    </div>
+                    
+                    <div class="lg:col-span-2 grid grid-cols-1 gap-4">
+                        <div class="card-hover p-6 rounded-2xl bg-[#0a0a0a] border border-white/5 interactive-cursor">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-indigo-400 mb-3"></i>
+                            <h4 class="text-xs text-neutral-500 uppercase tracking-wider">Localização</h4>
+                            <p class="text-lg font-medium">Trindade, Goiás</p>
+                        </div>
+                        <div class="card-hover p-6 rounded-2xl bg-[#0a0a0a] border border-white/5 interactive-cursor">
+                            <i data-lucide="calendar" class="w-6 h-6 text-purple-400 mb-3"></i>
+                            <h4 class="text-xs text-neutral-500 uppercase tracking-wider">Nascimento</h4>
+                            <p class="text-lg font-medium">18 de Junho, 2011</p>
+                        </div>
+                        <div class="card-hover p-6 rounded-2xl bg-[#0a0a0a] border border-white/5 interactive-cursor">
+                            <i data-lucide="target" class="w-6 h-6 text-green-400 mb-3"></i>
+                            <h4 class="text-xs text-neutral-500 uppercase tracking-wider">Objetivo</h4>
+                            <p class="text-lg font-medium">Evolução Constante</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Esportes -->
+    <section id="esportes" class="relative py-32 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal-section mb-16">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="h-px w-12 bg-yellow-500"></div>
+                    <span class="text-xs font-bold text-yellow-400 uppercase tracking-[0.2em]">Modalidades</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">Minhas <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">Paixões</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Vôlei Card -->
+                <div class="reveal-section sport-card group relative h-[450px] rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+                    <div class="absolute inset-0">
+                        <img src="https://picsum.photos/seed/volleyballnet/800/1000" class="sport-card-img w-full h-full object-cover" alt="Vôlei">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full p-8 z-10 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <div class="w-16 h-16 rounded-2xl bg-yellow-500/20 backdrop-blur-md border border-yellow-500/30 flex items-center justify-center mb-6 text-3xl shadow-lg group-hover:scale-110 transition-transform duration-300">🏐</div>
+                        <h3 class="text-3xl font-bold mb-2">Vôlei</h3>
+                        <p class="text-neutral-300 mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 line-clamp-2">
+                            A sinergia do time é tudo. Cada saque é uma promessa de luta e cada bloqueio, uma prova de confiança no meu parceiro.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full bg-black/50 border border-white/10 text-xs text-yellow-300 backdrop-blur-sm">Resistência</span>
+                            <span class="px-3 py-1 rounded-full bg-black/50 border border-white/10 text-xs text-yellow-300 backdrop-blur-sm">Impulsão</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Futsal Card -->
+                <div class="reveal-section sport-card group relative h-[450px] rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+                    <div class="absolute inset-0">
+                        <img src="https://picsum.photos/seed/futsalcourt/800/1000" class="sport-card-img w-full h-full object-cover" alt="Futsal">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full p-8 z-10 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <div class="w-16 h-16 rounded-2xl bg-green-500/20 backdrop-blur-md border border-green-500/30 flex items-center justify-center mb-6 text-3xl shadow-lg group-hover:scale-110 transition-transform duration-300">⚽</div>
+                        <h3 class="text-3xl font-bold mb-2">Futsal</h3>
+                        <p class="text-neutral-300 mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 line-clamp-2">
+                            Velocidade de pensamento e execução. No futsal, o espaço curto exige criatividade e decisões milimétricas em segundos.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full bg-black/50 border border-white/10 text-xs text-green-300 backdrop-blur-sm">Drible</span>
+                            <span class="px-3 py-1 rounded-full bg-black/50 border border-white/10 text-xs text-green-300 backdrop-blur-sm">Visão de Jogo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades" class="relative py-32 px-6 bg-[#050505]">
+        <div class="max-w-5xl mx-auto">
+            <div class="reveal-section">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="h-px w-12 bg-purple-500"></div>
+                    <span class="text-xs font-bold text-purple-400 uppercase tracking-[0.2em]">Soft Skills</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-12">O que o esporte <span class="text-white">me ensinou</span></h2>
+            </div>
+
+            <div class="reveal-section grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Skill 1 -->
+                <div class="card-hover p-6 rounded-2xl bg-[#0a0a0a] border border-white/5 interactive-cursor group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-4 group-hover:bg-blue-500 group-hover:text-white transition-colors duration-300 text-blue-400">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Trabalho em Equipe</h3>
+                    <p class="text-sm text-neutral-500">Ninguém ganha sozinho. A confiança no companheiro é minha maior arma.</p>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="card-hover p-6 rounded-2xl bg-[#0a0a0a] border border-white/5 interactive-cursor group">
+                    <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center mb-4 group-hover:bg-red-500 group-hover:text-white transition-colors duration-300 text-red-400">
+                        <i data-lucide="flame" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Resiliência</h3>
+                    <p class="text-sm text-neutral-500">Perder faz parte. O importante é como você reage e levanta na próxima jogada.</p>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="card-hover p-6 rounded-2xl bg-[#0a0a0a] border border-white/5 interactive-cursor group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-4 group-hover:bg-emerald-500 group-hover:text-white transition-colors duration-300 text-emerald-400">
+                        <i data-lucide="target" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Foco</h3>
+                    <p class="text-sm text-neutral-500">Manter a concentração sob pressão é o diferencial de um atleta.</p>
+                </div>
+                
+                 <!-- Skill 4 -->
+                 <div class="card-hover p-6 rounded-2xl bg-[#0a0a0a] border border-white/5 interactive-cursor group">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4 group-hover:bg-purple-500 group-hover:text-white transition-colors duration-300 text-purple-400">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Agilidade Mental</h3>
+                    <p class="text-sm text-neutral-500">Tomar decisões rápidas e corrigir rotas instantaneamente.</p>
+                </div>
+
+                 <!-- Skill 5 -->
+                 <div class="card-hover p-6 rounded-2xl bg-[#0a0a0a] border border-white/5 interactive-cursor group">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center mb-4 group-hover:bg-orange-500 group-hover:text-white transition-colors duration-300 text-orange-400">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Disciplina</h3>
+                    <p class="text-sm text-neutral-500">A constância nos treinos supera a intensidade ocasional.</p>
+                </div>
+
+                <!-- Add New -->
+                <div class="card-hover p-6 rounded-2xl bg-[#0a0a0a] border border-dashed border-white/10 flex items-center justify-center interactive-cursor hover:bg-white/5">
+                    <div class="text-center">
+                        <i data-lucide="plus-circle" class="w-8 h-8 text-neutral-600 mx-auto mb-2"></i>
+                        <p class="text-sm text-neutral-600 font-medium">Evoluir</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact -->
+    <footer class="relative pt-24 pb-12 px-6 bg-[#020202] border-t border-white/5">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="reveal-section">
+                <h2 class="text-3xl font-bold mb-8">Vamos jogar <span class="text-indigo-400">juntos?</span></h2>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-16">
+                    <a href="mailto:heitor.jorge@aluno.educa.go.gov.br" class="interactive-cursor flex items-center justify-center gap-3 px-8 py-4 bg-white text-black rounded-full font-bold hover:bg-indigo-50 transition-colors">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                        Enviar E-mail
+                    </a>
+                    <a href="#" class="interactive-cursor flex items-center justify-center gap-3 px-8 py-4 bg-white/5 text-white border border-white/10 rounded-full font-bold hover:bg-white/10 transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                        Instagram
+                    </a>
+                </div>
+
+                <div class="border-t border-white/10 pt-8">
+                    <p class="text-neutral-600 text-sm">
+                        © <span id="current-year"></span> Heitor Jorge Ferreira. Design inspirado no movimento.
+                    </p>
+                    <div class="mt-4 flex justify-center gap-4 text-neutral-700">
+                        <i data-lucide="github" class="w-5 h-5 hover:text-white transition-colors cursor-pointer"></i>
+                        <i data-lucide="twitter" class="w-5 h-5 hover:text-white transition-colors cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Lucide Icons
+        lucide.createIcons();
+
+        // Dynamic Age Calculation
+        function updateAge() {
+            const birthDate = new Date(2011, 5, 18); // June is month 5 (0-indexed)
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            document.getElementById('idade-display').textContent = age;
+            document.getElementById('current-year').textContent = today.getFullYear();
+        }
+        updateAge();
+
+        // Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        
+        // Only show custom cursor on desktop
+        if (window.matchMedia("(min-width: 768px)").matches) {
+            window.addEventListener('mousemove', (e) => {
+                const posX = e.clientX;
+                const posY = e.clientY;
+
+                // Dot follows instantly
+                cursorDot.style.left = `${posX}px`;
+                cursorDot.style.top = `${posY}px`;
+
+                // Outline follows with slight delay (done via CSS transition for performance)
+                cursorOutline.style.left = `${posX}px`;
+                cursorOutline.style.top = `${posY}px`;
+                
+                // Add click effect
+                cursorOutline.animate({
+                    transform: [`translate(-50%, -50%) scale(1)`, `translate(-50%, -50%) scale(0.8)`]
+                }, { duration: 100, fill: 'forwards' });
+            });
+
+            // Hover effects for interactive elements
+            const interactiveElements = document.querySelectorAll('.interactive-cursor, a, button');
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => cursorOutline.classList.add('hovered'));
+                el.addEventListener('mouseleave', () => cursorOutline.classList.remove('hovered'));
+            });
+        }
+
+        // Scroll Reveal Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-section').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Particle Background Animation (Canvas)
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray;
+
+        // Resize Canvas
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2;
+                this.speedX = (Math.random() * 0.5) - 0.25;
+                this.speedY = (Math.random() * 0.5) - 0.25;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                // Wrap around screen
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            const numberOfParticles = (canvas.width * canvas.height) / 15000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+                
+                // Draw connections
+                for (let j = i; j < particlesArray.length; j++) {
+                    const dx = particlesArray[i].x - particlesArray[j].x;
+                    const dy = particlesArray[i].y - particlesArray[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 100) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 - distance/1000})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
+                        ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+        initParticles();
+        animateParticles();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+    </script>
+</body>
+</html>
